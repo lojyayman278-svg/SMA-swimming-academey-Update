@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>𝐒𝐌𝐀 𝐒𝐰𝐢𝐦𝐦𝐢𝐧𝐠 𝐀𝐜𝐚𝐝𝐞𝐦𝐲</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0fb9b1">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { margin: 0; font-family: "Cairo", sans-serif; background: #f6ffff; color: #333; }
+        .container { width: 90%; max-width: 1200px; margin: auto; }
+
+        .navbar { position: fixed; width: 100%; z-index: 999; padding: 10px 20px; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.45); transition: 0.3s; }
+        .navbar .container { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+        .navbar .logo img { height: 50px; }
+        .navbar ul { list-style: none; display: flex; gap: 35px; margin: 0; padding: 0; justify-content: flex-start; }
+        .navbar ul li a { text-decoration: none; color: #fff; font-weight: 700; font-size: 16px; }
+        .menu-toggle { display: none; font-size: 25px; color: #fff; cursor: pointer; }
+
+      
+        .banner { height: 95vh; background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)), url("hero.jpg") center/cover no-repeat; color: #fff; text-align: center; display: flex; align-items: center; justify-content: center; }
+        .hero-content h1 { font-size: 70px; color: #0fb9b1; margin: 10px 0; font-weight: 900; }
+        .hero-content p { font-size: 22px; line-height: 1.7; }
+        .btns a { display: inline-block; margin: 15px 10px; padding: 13px 35px; border-radius: 30px; text-decoration: none; font-weight: bold; font-size: 16px; }
+        .btn1 { background: #0fb9b1; color: #fff; }
+        .btn2 { border: 2px solid #fff; color: #fff; }
+
+       
+        .section { padding: 70px 0; }
+        .section-title { text-align: center; font-size: 38px; color: #0fb9b1; margin-bottom: 50px; font-weight: 900; }
+
+        
+        .about-box { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; justify-content: center; }
+        .about-logo { width: 200px; height: 200px; object-fit: cover; border-radius: 50%; border: 5px solid #0fb9b1; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15); }
+        .about-text { flex: 1 1 300px; max-width: 600px; }
+        .features li { list-style: none; margin: 10px 0; font-weight: bold; font-size: 16px; }
+        .features i { color: #0fb9b1; margin-left: 8px; }
+
+        .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .card { background: #fff; padding: 20px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); text-align: center; }
+        .card i { font-size: 35px; color: #0fb9b1; margin-bottom: 10px; }
+        .card h4 { margin: 10px 0; font-size: 18px; }
+
+        .branches { text-align: center; margin-top: 30px; }
+        .branches span { display: inline-block; background: #0fb9b1; color: #fff; padding: 8px 20px; margin: 5px; border-radius: 30px; font-weight: bold; font-size: 14px; cursor: pointer; }
+        #branch-details { margin-top: 15px; font-weight: bold; font-size: 16px; color: #0fb9b1; }
+
+       
+        .contact-social { text-align: center; margin-top: 20px; }
+        .contact-social a { display: inline-block; margin: 0 10px; font-size: 28px; color: #0fb9b1; transition: 0.3s; }
+        .contact-social a:hover { color: #066c6b; }
+
+        .footer { background: #0fb9b1; color: #fff; text-align: center; padding: 20px; font-weight: bold; }
+
+        @media (max-width: 1024px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 768px) {
+            .navbar ul { display: none; flex-direction: column; background: rgba(0,0,0,0.9); position: absolute; top: 65px; left: 0; width: 100%; text-align: center; padding: 20px 0; }
+            .navbar ul.active { display: flex; }
+            .navbar ul li { margin: 10px 0; }
+            .menu-toggle { display: block; }
+            .hero-content h1 { font-size: 40px; }
+            .hero-content p { font-size: 18px; }
+            .cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="container">
+            <ul>
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#about">عن الأكاديمية</a></li>
+                <li><a href="#coaches">المدربين</a></li>
+                <li><a href="#programs">البرامج</a></li>
+                <li><a href="#branches">فروعنا</a></li>
+                <li><a href="#contact">تواصل</a></li>
+            </ul>
+            <span class="menu-toggle"><i class="fas fa-bars"></i></span>
+            <div class="logo">
+                <img src="favicon.png" alt="SMA Logo">
+            </div>
+        </div>
+    </div>
+
+
+    <div class="banner" id="home">
+        <div class="container hero-content">
+            <p>مرحباً بكم في</p>
+            <h1>SMA Swimming Academy</h1>
+            <p>نصنع بطل #</p>
+            <div class="btns">
+                <a href="#about" class="btn1">اعرف أكتر</a>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="about" class="section">
+        <div class="container about-box">
+            <img src="favicon.png" alt="SMA Logo" class="about-logo">
+            <div class="about-text">
+                <h2 class="section-title">عن الأكاديمية</h2>
+                <p>أكاديمية 𝐒𝐌𝐀 متخصصة في تعليم وتطوير رياضة السباحة على أيدي نخبة من المدربين المعتمدين.</p>
+                <ul class="features">
+                    <li><i class="fa-solid fa-medal"></i> مدربون معتمدون</li>
+                    <li><i class="fa-solid fa-water"></i> حمامات سباحة مُدفأة</li>
+                    <li><i class="fa-solid fa-chart-line"></i> متابعة شهرية</li>
+                    <li><i class="fa-solid fa-location-dot"></i> فروع متعددة</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+   
+    <div id="coaches" class="section">
+        <div class="container">
+            <h2 class="section-title">الجهاز الفني</h2>
+            <div class="cards">
+                <div class="card"><i class="fa-solid fa-user-tie"></i><h4>كابتن أحمد صلاح</h4><p>المدير الأساسي</p></div>
+                <div class="card"><i class="fa-solid fa-user-graduate"></i><h4>كابتن محمد صفوت</h4><p>المدير الفني و مدرب اعلى بالفريق</p></div>
+                <div class="card"><i class="fa-solid fa-dumbbell"></i><h4>كابتن مصطفى حسانين</h4><p>مدرب اللياقة البدنية</p></div>
+                <div class="card"><i class="fa-solid fa-person-swimming"></i><h4>كابتن عمرو راشد</h4><p>مدرب بالفريق و قطاع التجهيزي</p></div>
+                <div class="card"><i class="fa-solid fa-person-swimming"></i><h4>كابتن وليد</h4><p>مدرب بالفريق و قطاع التجهيزي</p></div>
+                <div class="card"><i class="fa-solid fa-person-swimming"></i><h4>كابتن هاشم</h4><p>مدرب بالفريق و قطاع التجهيزي</p></div>
+            </div>
+        </div>
+    </div>
+
+  
+    <div id="programs" class="section">
+        <div class="container">
+            <h2 class="section-title">البرامج</h2>
+            <div class="cards">
+                <div class="card"><i class="fa-solid fa-child"></i><h4>مدارس السباحة</h4></div>
+                <div class="card"><i class="fa-solid fa-stopwatch"></i><h4>القطاع التجهيزي</h4></div>
+                <div class="card"><i class="fa-solid fa-trophy"></i><h4>قطاع البطولات</h4></div>
+            </div>
+        </div>
+    </div>
+
+<div id="branches" class="section">
+    <h2 class="section-title">فروعنا</h2>
+    <div class="branches">
+        <span data-address="الهرم: مركز شباب السلام (خلف كايرو مول)">فيصل(الهرم)</span>
+        <span data-address="فيصل: كلية التربية الرياضية بنين">فيصل(رئيسي)</span>
+        <span data-address="مدينة نصر: مجمع حمامات السباحة باستاد القاهرة الدولي">مدينة نصر</span>
+        <span data-address="حدائق أكتوبر: فرع بمدرسة كابيتال إنترناشونال">حدائق أكتوبر</span>
+    </div>
+
+    <div id="branch-details" style="text-align:center; margin-top:15px; font-weight:bold; font-size:16px; color:#0fb9b1;"></div>
+</div>
+
+
+    <div id="contact" class="section">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <p style="text-align:center;font-size:22px;"><i class="fa-solid fa-phone"></i> 01123010930</p>
+            <div class="contact-social">
+                <a href="https://www.facebook.com/smaswimming/" target="_blank"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.instagram.com/sma_swimming_academy/?hl=en" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">© 2026 ℊℯℊℴ | جميع الحقوق محفوظة</div>
+
+    <script>
+       
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navUl = document.querySelector('.navbar ul');
+        menuToggle.addEventListener('click', () => { navUl.classList.toggle('active'); });
+
+
+        const branches = document.querySelectorAll('#branches .branches span');
+        const detailsDiv = document.getElementById('branch-details');
+        branches.forEach(branch => {
+            branch.addEventListener('click', () => {
+                const address = branch.getAttribute('data-address');
+                detailsDiv.textContent = `العنوان الكامل: ${address}`;
+            });
+        });
+
+        window.addEventListener("scroll", function () {
+            const nav = document.querySelector(".navbar");
+            nav.style.background = window.scrollY > 100 ? "#0fb9b1" : "rgba(0,0,0,0.45)";
+        });
+    </script>
+</body>
+</html>
